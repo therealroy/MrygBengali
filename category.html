@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বিভাগ | MRYG বাংলা</title>
+  <meta name="description" content="বিভাগ অনুযায়ী MRYG বাংলার সর্বশেষ খবর।">
+  <meta name="theme-color" content="#0B1F3A">
+  <!-- Favicons / app icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/brand/icon-192.png">
+  <link rel="apple-touch-icon" href="images/brand/icon-180.png">
+  <meta property="og:image" content="images/brand/icon-512.png">
+
+  <!-- Apply the saved theme before first paint (no white flash in dark mode) -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mryg-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.setAttribute('data-bs-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Hind Siliguri (body) + Baloo Da 2 (headlines) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="category">
+  <!-- Page loader: hidden by main.js once the page has loaded (max 4s); CSS fallback hides it after 6s -->
+  <div class="page-loader" id="pageLoader" role="status">
+    <div class="loader-inner">
+      <img src="images/brand/logo-red.png" class="loader-logo logo-light" alt="" width="640" height="232" fetchpriority="high" loading="eager">
+      <img src="images/brand/logo-white.png" class="loader-logo logo-dark" alt="" width="640" height="232" loading="eager">
+      <span class="loader-bar" aria-hidden="true"><span></span></span>
+      <span class="visually-hidden">লোড হচ্ছে…</span>
+    </div>
+  </div>
+  <a href="#main" class="visually-hidden-focusable skip-link">মূল বিষয়বস্তুতে যান</a>
+
+  <!-- ================= HEADER ================= -->
+  <!-- 1. Slim top bar: date · live clock · weather | social · e-paper · live TV · theme -->
+  <div class="topbar">
+    <div class="container d-flex align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <span><i class="bi bi-calendar3 me-1"></i><span class="js-date">আজ</span></span>
+        <span class="divider d-none d-sm-inline-block"></span>
+        <span class="d-none d-sm-inline"><i class="bi bi-clock me-1"></i><time id="liveClock"></time></span>
+        <span class="divider d-none d-lg-inline-block"></span>
+        <span id="weather" class="d-none d-lg-inline"></span>
+      </div>
+      <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <div class="social d-none d-lg-flex gap-1">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+        <a href="#" class="d-none d-sm-inline"><i class="bi bi-newspaper me-1"></i>ই-পেপার</a>
+        <a href="index.html#live-tv" class="btn-live"><span class="pulse"></span>লাইভ টিভি</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="ডার্ক মোড চালু করুন" aria-pressed="false"><i class="bi bi-moon-stars"></i></button>
+        <!-- Account: login button, swapped for the user menu by initAuth() in js/main.js -->
+        <div id="account" class="account">
+          <button type="button" class="btn-login" data-bs-toggle="modal" data-bs-target="#loginModal" aria-label="লগইন"><i class="bi bi-person-circle"></i><span class="d-none d-sm-inline">লগইন</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Masthead: logo + tagline | "now live" card (tablet and up) -->
+  <header class="masthead">
+    <div class="container d-flex align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        <a href="index.html" class="site-logo" aria-label="MRYG বাংলা — হোম">
+          <img src="images/brand/logo-red.png" class="logo-img logo-light" alt="MRYG বাংলা" width="640" height="232" loading="eager">
+          <img src="images/brand/logo-white.png" class="logo-img logo-dark" alt="" aria-hidden="true" width="640" height="232" loading="eager">
+        </a>
+        <p class="masthead-tagline">
+          <strong>সত্যের পথে, সবার আগে</strong>
+          <span>২৪ ঘণ্টার বাংলা খবর</span>
+        </p>
+      </div>
+      <a href="index.html#live-tv" class="masthead-live d-none d-md-flex">
+        <span class="ml-thumb"><span class="live-badge"><span class="pulse"></span>LIVE</span></span>
+        <span class="ml-text"><small>এখন লাইভ</small><strong class="js-current-show">খবর সারাদিন</strong></span>
+        <i class="bi bi-play-circle-fill ml-play" aria-hidden="true"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3. Sticky navy navigation (search lives here so it works while scrolling) -->
+  <nav class="main-nav" id="mainNav" aria-label="প্রধান মেনু">
+    <div class="container">
+      <div class="navbar navbar-expand-lg">
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="মেনু খুলুন">
+          <i class="bi bi-list"></i>
+        </button>
+        <a class="nav-badge" href="index.html" aria-label="MRYG বাংলা — হোম"><img src="images/brand/icon-64.png" alt="MRYG বাংলা" width="64" height="64" loading="eager"></a>
+        <!-- Desktop: crimson slanted home block (signature shape) -->
+        <a class="nav-home d-none d-lg-flex" href="index.html" data-cat="home"><i class="bi bi-house-door-fill"></i>হোম</a>
+        <!-- Mobile: swipeable quick links (full menu lives in the offcanvas) -->
+        <div class="nav-quick d-lg-none">
+          <a href="category.html?cat=rajya" data-cat="rajya">রাজ্য</a>
+          <a href="category.html?cat=kolkata" data-cat="kolkata">কলকাতা</a>
+          <a href="category.html?cat=desh" data-cat="desh">দেশ</a>
+          <a href="category.html?cat=bidesh" data-cat="bidesh">বিদেশ</a>
+          <a href="category.html?cat=khela" data-cat="khela">খেলা</a>
+          <a href="category.html?cat=binodon" data-cat="binodon">বিনোদন</a>
+          <a href="category.html?cat=byabsa" data-cat="byabsa">ব্যবসা</a>
+          <a href="category.html?cat=lifestyle" data-cat="lifestyle">লাইফস্টাইল</a>
+          <a href="category.html?cat=projukti" data-cat="projukti">প্রযুক্তি</a>
+          <a href="category.html?cat=video" data-cat="video">ভিডিও</a>
+          <a href="category.html?cat=photo" data-cat="photo">ফটো</a>
+        </div>
+
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+          <div class="offcanvas-header">
+            <a href="index.html" class="site-logo" id="mainMenuLabel" aria-label="MRYG বাংলা — হোম"><img src="images/brand/logo-red.png" class="logo-img logo-light" alt="MRYG বাংলা" width="640" height="232"><img src="images/brand/logo-white.png" class="logo-img logo-dark" alt="" aria-hidden="true" width="640" height="232"></a>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="মেনু বন্ধ করুন"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav flex-grow-1">
+              <li class="nav-item d-lg-none"><a class="nav-link" data-cat="home" href="index.html"><i class="bi bi-house-door-fill me-1"></i>হোম</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="rajya" href="category.html?cat=rajya">রাজ্য</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="kolkata" href="category.html?cat=kolkata">কলকাতা</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="desh" href="category.html?cat=desh">দেশ</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="bidesh" href="category.html?cat=bidesh">বিদেশ</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="khela" href="category.html?cat=khela">খেলা</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="binodon" href="category.html?cat=binodon">বিনোদন</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="byabsa" href="category.html?cat=byabsa">ব্যবসা</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="lifestyle" href="category.html?cat=lifestyle">লাইফস্টাইল</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="projukti" href="category.html?cat=projukti">প্রযুক্তি</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="video" href="category.html?cat=video">ভিডিও</a></li>
+              <li class="nav-item"><a class="nav-link" data-cat="photo" href="category.html?cat=photo">ফটো</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">আরও</a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="category.html?cat=shiksha">শিক্ষা</a></li>
+                  <li><a class="dropdown-item" href="category.html?cat=swasthya">স্বাস্থ্য</a></li>
+                  <li><a class="dropdown-item" href="category.html?cat=chakri">চাকরি</a></li>
+                  <li><a class="dropdown-item" href="category.html?cat=jyotish">জ্যোতিষ</a></li>
+                  <li><a class="dropdown-item" href="category.html?cat=dharma">ধর্ম</a></li>
+                  <li><a class="dropdown-item" href="category.html?cat=webstory">ওয়েব স্টোরি</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <button class="nav-search" type="button" data-bs-toggle="collapse" data-bs-target="#searchBar" aria-expanded="false" aria-controls="searchBar" aria-label="খবর খুঁজুন">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search panel drops down from the sticky bar -->
+    <div class="collapse search-panel" id="searchBar">
+      <div class="container py-3">
+        <form class="d-flex gap-2" role="search" action="category.html" method="get">
+          <label for="q" class="visually-hidden">খবর খুঁজুন</label>
+          <input class="form-control form-control-lg" id="q" type="search" name="q" placeholder="কী খুঁজছেন? যেমন: মেট্রো, ক্রিকেট…" required>
+          <button class="btn btn-danger px-3 px-sm-4 text-nowrap" type="submit"><i class="bi bi-search"></i><span class="d-none d-sm-inline ms-1">খুঁজুন</span></button>
+        </form>
+        <div class="search-chips" aria-label="জনপ্রিয় বিষয়">
+          <span class="label"><i class="bi bi-fire"></i>জনপ্রিয়:</span>
+          <a href="category.html?q=মেট্রো">মেট্রো</a>
+          <a href="category.html?q=ভারত">ক্রিকেট</a>
+          <a href="category.html?q=শেয়ার">শেয়ার বাজার</a>
+          <a href="category.html?q=বড়দিন">বড়দিন</a>
+          <a href="category.html?q=বইমেলা">বইমেলা</a>
+          <a href="category.html?q=শীত">শীত</a>
+        </div>
+      </div>
+    </div>
+    <span class="read-progress" aria-hidden="true"></span>
+  </nav>
+
+  <!-- 4. Breaking news ticker -->
+  <div class="ticker-bar">
+    <div class="container px-0 px-sm-2">
+      <div class="ticker" role="region" aria-label="ব্রেকিং নিউজ">
+        <span class="ticker-label"><i class="bi bi-lightning-charge-fill"></i>ব্রেকিং</span>
+        <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
+      </div>
+    </div>
+  </div>
+  <!-- ================= /HEADER ================= -->
+
+  <main id="main">
+    <!-- Category banner -->
+    <section class="cat-banner">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door-fill"></i> হোম</a></li>
+            <li class="breadcrumb-item active" aria-current="page" id="catCrumb">বিভাগ</li>
+          </ol>
+        </nav>
+        <div class="cat-head">
+          <span class="cat-icon" id="catIcon" aria-hidden="true"><i class="bi bi-grid-fill"></i></span>
+          <div class="cat-head-text">
+            <h1 id="catTitle">বিভাগ</h1>
+            <p id="catDesc"></p>
+          </div>
+          <ul class="cat-stats" id="catStats"></ul>
+        </div>
+      </div>
+      <!-- Section tabs: current section underlined; scrolls sideways on phones -->
+      <nav class="cat-tabs" aria-label="অন্যান্য বিভাগ">
+        <div class="container"><div class="cat-tabs-track" id="catChips"></div></div>
+      </nav>
+    </section>
+
+    <!-- Featured story + grid + pagination -->
+    <section class="container py-4" aria-label="খবরের তালিকা">
+      <div id="catFeature" class="mb-4" style="scroll-margin-top: 70px;"></div>
+      <div class="row g-3" id="catGrid" style="scroll-margin-top: 70px;"></div>
+      <!-- In-feed ad: main.js drops it into the grid after a full row of stories (4 / 6 / 8 cards by screen width) -->
+      <template id="adInfeed"><a href="https://www.bacbpl.in" target="_blank" rel="sponsored noopener" class="ad ad-landscape" aria-label="বিজ্ঞাপন: BACBPL কেবল ও ব্রডব্যান্ড (নতুন ট্যাবে খুলবে)"><img src="images/ads/bacbpl-landscape.webp" alt="BACBPL — লাইভ টিভি, মুভি, সিরিজ ও স্পোর্টস" width="526" height="296" loading="lazy"></a></template>
+      <nav aria-label="পৃষ্ঠা">
+        <ul class="pagination justify-content-center flex-wrap mt-4" id="pagination"></ul>
+      </nav>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container pt-5">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a href="index.html" class="site-logo" aria-label="MRYG বাংলা — হোম"><img src="images/brand/logo-white.png" class="logo-img" alt="MRYG বাংলা" width="640" height="232"></a>
+          <p class="mt-3">MRYG বাংলা একটি ২৪ ঘণ্টার ডিজিটাল সংবাদমাধ্যম। রাজ্য, দেশ ও বিশ্বের সর্বশেষ খবর, বিশ্লেষণ, লাইভ টিভি, ভিডিও ও ছবি — দ্রুত, নির্ভুল ও নিরপেক্ষভাবে।</p>
+          <div class="footer-social" aria-label="সোশ্যাল মিডিয়া">
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <nav class="col-6 col-md-3 col-lg-2" aria-label="বিভাগ">
+          <h2 class="footer-title">বিভাগ</h2>
+          <ul class="footer-links">
+            <li><a href="category.html?cat=rajya">রাজ্য</a></li>
+            <li><a href="category.html?cat=kolkata">কলকাতা</a></li>
+            <li><a href="category.html?cat=desh">দেশ</a></li>
+            <li><a href="category.html?cat=bidesh">বিদেশ</a></li>
+            <li><a href="category.html?cat=khela">খেলা</a></li>
+            <li><a href="category.html?cat=binodon">বিনোদন</a></li>
+          </ul>
+        </nav>
+        <nav class="col-6 col-md-3 col-lg-2" aria-label="আরও বিভাগ">
+          <h2 class="footer-title">আরও</h2>
+          <ul class="footer-links">
+            <li><a href="category.html?cat=byabsa">ব্যবসা</a></li>
+            <li><a href="category.html?cat=projukti">প্রযুক্তি</a></li>
+            <li><a href="category.html?cat=lifestyle">লাইফস্টাইল</a></li>
+            <li><a href="category.html?cat=video">ভিডিও</a></li>
+            <li><a href="category.html?cat=photo">ফটো</a></li>
+            <li><a href="category.html?cat=webstory">ওয়েব স্টোরি</a></li>
+          </ul>
+        </nav>
+        <nav class="col-6 col-md-3 col-lg-2" aria-label="প্রতিষ্ঠান">
+          <h2 class="footer-title">প্রতিষ্ঠান</h2>
+          <ul class="footer-links">
+            <li><a href="#">আমাদের সম্পর্কে</a></li>
+            <li><a href="#">যোগাযোগ</a></li>
+            <li><a href="#">বিজ্ঞাপন দিন</a></li>
+            <li><a href="#">কর্মসংস্থান</a></li>
+            <li><a href="#">গোপনীয়তা নীতি</a></li>
+            <li><a href="#">শর্তাবলী</a></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h2 class="footer-title">অ্যাপ</h2>
+          <div class="d-flex flex-column gap-2 align-items-start">
+            <a href="#" class="app-badge"><i class="bi bi-google-play"></i><div><small>GET IT ON</small><span>Google Play</span></div></a>
+            <a href="#" class="app-badge"><i class="bi bi-apple"></i><div><small>Download on the</small><span>App Store</span></div></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MRYG family of brands (replace each # with the brand's real link) -->
+    <div class="container">
+      <nav class="footer-family" aria-label="MRYG পরিবার">
+        <h2 class="footer-title mb-0">MRYG পরিবার</h2>
+        <ul>
+          <li><a href="https://mrygnews.com" target="_blank" rel="noopener"><img src="images/brand/mryg-news/logo-64.png" alt="" width="22" height="22" class="family-logo family-logo-round">MRYG News</a></li>
+          <li><a href="#"><img src="images/brand/mrigtrishna/deer-white.png" alt="" width="17" height="21" class="family-logo">MrygTrishna Production</a></li>
+          <li><a href="#"><img src="images/brand/mryg-dhara/logo-64.png" alt="" width="22" height="22" class="family-logo family-logo-round">Mryg Dhara</a></li>
+          <li><a href="#"><i class="bi bi-bag" aria-hidden="true"></i>Mryg Store</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+        <span>© ২০২৬ MRYG বাংলা। সর্বস্বত্ব সংরক্ষিত।</span>
+        <span class="d-flex gap-3"><a href="#">গোপনীয়তা</a><a href="#">শর্তাবলী</a><a href="#">সাইটম্যাপ</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LOGIN (Google sign-in; demo mode until a client ID is set in js/main.js) ================= -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content login-card">
+        <button type="button" class="btn-close login-close" data-bs-dismiss="modal" aria-label="বন্ধ করুন"></button>
+        <img src="images/brand/icon-192.png" alt="" width="64" height="64" class="login-badge" loading="lazy">
+        <h2 id="loginTitle" class="login-title">MRYG বাংলায় লগইন করুন</h2>
+        <p class="login-sub">খবর সেভ করুন, পছন্দের বিভাগ বেছে নিন, আর পান ব্রেকিং নিউজের নোটিফিকেশন।</p>
+        <div id="googleBtnSlot" class="google-slot"></div>
+        <button type="button" class="btn-google" id="googleDemoBtn">
+          <svg class="g-logo" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span class="btn-google-text">Google দিয়ে চালিয়ে যান</span>
+        </button>
+        <p class="login-demo" id="loginDemoNote"><i class="bi bi-info-circle me-1"></i>ডেমো মোড: আসল Google অ্যাকাউন্ট লাগবে না, একটি নমুনা প্রোফাইল দিয়ে লগইন হবে।</p>
+        <p class="login-terms">চালিয়ে গেলে আপনি আমাদের <a href="#">শর্তাবলী</a> ও <a href="#">গোপনীয়তা নীতি</a> মেনে নিচ্ছেন।</p>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="পাতার উপরে যান"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
