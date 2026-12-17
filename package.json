@@ -1,0 +1,35 @@
+{
+  "name": "mryg-bengali",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MRYG বাংলা — React frontend (phase 1: runs on mock data via MSW)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "dompurify": "^3.5.1",
+    "hls.js": "^1.7.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet-async": "^3.2.0",
+    "react-router-dom": "^6.30.6",
+    "swiper": "^14.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "msw": "^3.0.11",
+    "vite": "^8.4.4"
+  }
+}

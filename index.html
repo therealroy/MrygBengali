@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    /* Language from the address: /en/…, /hi/…, /ta/…, /te/… (Bengali has no prefix).
+       A reader who chose another language before and opens an address without a
+       prefix is sent to the same page in their language, before anything loads.
+       Crawlers have no saved choice, so they always get the address they asked for. */
+    (function () {
+      var base = '%BASE_URL%'.replace(/\/$/, '');
+      var path = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : location.pathname;
+      var m = path.match(/^\/(en|hi|ta|te)(?=\/|$)/);
+      var lang = m ? m[1] : 'bn';
+      if (!m) {
+        try {
+          var saved = localStorage.getItem('mryg-lang');
+          if (/^(en|hi|ta|te)$/.test(saved)) {
+            lang = saved;
+            history.replaceState(history.state, '', base + '/' + saved + (path === '/' ? '' : path) + location.search + location.hash);
+          }
+        } catch (e) { /* storage blocked */ }
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MRYG বাংলা — সর্বশেষ বাংলা খবর, ২৪ ঘণ্টা</title>
+  <meta name="description" content="MRYG বাংলা — রাজ্য, কলকাতা, দেশ, বিদেশ, খেলা, বিনোদন, ব্যবসা ও প্রযুক্তির সর্বশেষ বাংলা খবর, লাইভ টিভি ও ভিডিও।">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <!-- Favicons / app icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%images/brand/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%images/brand/icon-192.png">
+  <link rel="apple-touch-icon" href="%BASE_URL%images/brand/icon-180.png">
+
+
+  <!-- Fonts: Hind Siliguri (body) + Baloo Da 2 (headlines) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://picsum.photos">
+</head>
+<body data-page="home">
+  <!-- Page loader: hidden from src/main.jsx once the page has loaded (max 4s); CSS fallback hides it after 6s -->
+  <div class="page-loader" id="pageLoader" role="status">
+    <div class="loader-inner">
+      <img src="%BASE_URL%images/brand/logo-red.png" class="loader-logo logo-light" alt="" width="640" height="232" fetchpriority="high" loading="eager">
+      <img src="%BASE_URL%images/brand/logo-white.png" class="loader-logo logo-dark" alt="" width="640" height="232" loading="eager">
+      <script>
+        /* Loader logo in the page's language (MRYG English / हिंदी / தமிழ் / తెలుగు) */
+        (function () {
+          var l = document.documentElement.lang;
+          if (!/^(en|hi|ta|te)$/.test(l)) return;
+          document.querySelectorAll('#pageLoader .loader-logo').forEach(function (img) {
+            img.src = img.src.replace(/logo-(red|white)\.png$/, 'logo-$1-' + l + '.png');
+          });
+        })();
+      </script>
+      <span class="loader-bar" aria-hidden="true"><span></span></span>
+      <span class="visually-hidden">লোড হচ্ছে… / Loading…</span>
+    </div>
+  </div>
+  <div id="root"></div>
+  <noscript><p style="padding:24px;text-align:center">MRYG বাংলা দেখতে অনুগ্রহ করে জাভাস্ক্রিপ্ট চালু করুন। · Please enable JavaScript to view MRYG.</p></noscript>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

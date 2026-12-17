@@ -1,0 +1,50 @@
+# Builds the site and publishes it to GitHub Pages on every push to main.
+# Repo → Settings → Pages → Source: "GitHub Actions".
+# Settings → Secrets and variables → Actions → Variables can override any VITE_* value.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Phase 1: no backend yet → the deployed site runs on the mock API.
+          VITE_USE_MOCK: ${{ vars.VITE_USE_MOCK || 'true' }}
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || '/api' }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID || '' }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://therealroy.github.io/MrygBengali' }}
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/MrygBengali/' }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

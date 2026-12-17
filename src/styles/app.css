@@ -1,0 +1,245 @@
+/* ==========================================================================
+   MRYG বাংলা — app.css
+   style.css is the static site's stylesheet, UNCHANGED. This file only adds
+   what the React version introduces: skeletons, error state, Swiper fit,
+   the video / gallery / story viewer pages, bookmark button and 404.
+   It uses the same design tokens, so dark mode works automatically.
+   ========================================================================== */
+
+/* ---------- Skeleton loaders ---------- */
+.sk { display: block; position: relative; overflow: hidden; background: var(--img-bg); border-radius: 4px; }
+.sk::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
+  animation: sk-shimmer 1.3s infinite;
+}
+html[data-theme="dark"] .sk::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .06), transparent); }
+@keyframes sk-shimmer { to { transform: translateX(100%); } }
+.media > .sk, .fs-media > .sk { position: absolute; inset: 0; border-radius: 0; }
+.sk-line { height: 14px; margin: 8px 0; }
+.sk-block { border-radius: var(--radius); }
+.sk-dark { background: #262626; }
+.sk-dark::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .07), transparent); }
+.sk-feature .fs-media { min-height: 220px; }
+.story.sk, .tile.sk { border: 0; }
+@media (prefers-reduced-motion: reduce) { .sk::after { animation: none; } }
+
+/* Pagination: keep the old page visible, dimmed, while the next one loads */
+.is-refreshing { opacity: .55; transition: opacity .2s; pointer-events: none; }
+
+/* ---------- Error state (Bengali, with retry) ---------- */
+.error-state i.bi { font-size: 2.4rem; color: var(--primary); }
+.error-state .error-title { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: var(--text); margin: 0 0 4px; }
+.error-state .error-text { font-size: 14.5px; margin: 0 0 14px; }
+.error-state.is-compact { padding: 18px 12px; }
+.error-state.is-compact i.bi { font-size: 1.6rem; }
+.error-state.is-compact .error-title { font-size: 15.5px; }
+.error-state.on-dark { background: rgba(255, 255, 255, .06); color: #C2C2C2; }
+.error-state.on-dark .error-title { color: #fff; }
+
+/* ---------- Swiper rows: cards keep their own widths (was .h-scroll) ---------- */
+.mryg-swiper { padding-bottom: 4px; }
+.mryg-swiper .swiper-slide { width: auto; height: auto; }
+/* .v-card:first-child in style.css means "first card in the row"; inside Swiper every
+   card is the first child of its slide, so the rule is re-applied per slide. */
+.video-swiper .swiper-slide:not(:first-child) .v-card { width: 264px; }
+@media (min-width: 768px) { .video-swiper .swiper-slide:not(:first-child) .v-card { width: 290px; } }
+.scroll-btn.swiper-button-lock { display: none; }
+
+/* Web story covers are buttons now (they open the viewer) */
+button.story { border: 0; padding: 0; text-align: left; font: inherit; cursor: pointer; }
+button.story:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.story-grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+@media (min-width: 768px) { .story-grid { justify-content: flex-start; } }
+
+/* ---------- Category page: video grid on a dark band ---------- */
+.video-grid-band { margin: 0; padding: 24px; border-radius: var(--radius); }
+.v-card.in-grid, .v-card.in-grid:first-child { width: 100%; }
+
+/* ---------- Video player ---------- */
+.video-el, .live-video { width: 100%; height: 100%; background: #000; display: block; object-fit: contain; }
+.article-video { border-radius: var(--radius); overflow: hidden; background: #000; }
+.live-video-wrap { position: relative; width: 100%; height: 100%; }
+.video-error {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; gap: 6px;
+  align-items: center; justify-content: center; text-align: center; color: #fff;
+  background: rgba(0, 0, 0, .88); padding: 16px;
+}
+.video-error i.bi { font-size: 2rem; color: var(--gold); }
+.video-error p { margin: 0 0 6px; }
+.play-btn:disabled { opacity: .6; }
+
+/* ---------- Article page additions ---------- */
+.share-btns .share-bookmark { background: var(--primary); }
+.share-btns .share-bookmark.is-saved { background: var(--gold); color: var(--navy); }
+.share-btns .share-bookmark.is-saved:hover { color: var(--navy); }
+.tag-live { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; }
+.tag-live .pulse { width: 7px; height: 7px; }
+.article-body > div > :last-child { margin-bottom: 1.1em; }
+.static-body ul { padding-left: 1.3em; }
+.static-body li { margin-bottom: .4em; }
+.static-body li::marker { color: var(--primary); }
+
+/* Bookmark toggle on saved-story cards */
+.card-bookmark {
+  position: absolute; top: 8px; right: 16px; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%; border: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--navy); box-shadow: var(--shadow);
+}
+.card-bookmark:not(.is-saved) { background: var(--card); color: var(--text); }
+
+/* ---------- Photo gallery page ---------- */
+.gallery-main { border-radius: var(--radius); background: var(--navy-deep); }
+.gallery-main .swiper-slide { aspect-ratio: 3 / 2; }
+.gallery-main .news-img { background: var(--navy-deep); }
+.gallery-main .swiper-button-prev, .gallery-main .swiper-button-next {
+  --swiper-navigation-size: 18px; --swiper-navigation-color: #fff;
+  width: 42px; height: 42px; border-radius: 50%; background: rgba(0, 0, 0, .65);
+}
+.gallery-main .swiper-button-prev:hover, .gallery-main .swiper-button-next:hover { background: var(--primary); }
+.gallery-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.gallery-caption small { color: var(--muted); margin-left: auto; }
+.gallery-count { font-family: var(--font-head); font-weight: 700; color: var(--primary); }
+.gallery-thumbs { margin-top: 10px; }
+.gallery-thumbs .swiper-slide { width: 92px; aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; opacity: .5; cursor: pointer; transition: opacity .2s; }
+.gallery-thumbs .swiper-slide-thumb-active { opacity: 1; box-shadow: inset 0 0 0 3px var(--primary); }
+.gallery-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Web story viewer ---------- */
+.story-viewer { position: fixed; inset: 0; z-index: 1080; display: flex; align-items: center; justify-content: center; }
+.story-viewer .sv-backdrop { position: absolute; inset: 0; border: 0; background: rgba(0, 0, 0, .92); }
+.sv-frame { position: relative; z-index: 1; width: min(100vw, calc(100dvh * 9 / 16)); height: min(100dvh, calc(100vw * 16 / 9)); background: var(--navy); overflow: hidden; }
+@media (min-width: 576px) { .sv-frame { height: min(92dvh, 760px); width: calc(min(92dvh, 760px) * 9 / 16); border-radius: 14px; } }
+.sv-swiper, .sv-swiper .swiper-slide { width: 100%; height: 100%; }
+.sv-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv-swiper .swiper-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .95), rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .45)); }
+.sv-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 24px 18px 34px; }
+.sv-text .headline { color: #fff; font-size: 24px; margin: 0; }
+.sv-bars { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 3; display: flex; gap: 4px; }
+.sv-bars > span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.sv-bars > span.done { background: #fff; }
+.sv-bars > span.active > span { display: block; height: 100%; background: #fff; animation: sv-progress linear forwards; transform-origin: left; }
+@keyframes sv-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sv-top { position: absolute; top: 20px; left: 10px; right: 10px; z-index: 3; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+.sv-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.sv-brand img { border-radius: 50%; }
+.sv-close { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .45); color: #fff; font-size: 18px; }
+.sv-close:hover { background: var(--primary); }
+.sv-swiper .swiper-button-prev, .sv-swiper .swiper-button-next { --swiper-navigation-size: 20px; --swiper-navigation-color: #fff; }
+@media (prefers-reduced-motion: reduce) { .sv-bars > span.active > span { animation: none; transform: none; } }
+
+/* ---------- Preferences modal ---------- */
+.prefs-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.prefs-chip {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 50rem; font-size: 14.5px; transition: all .2s;
+}
+.prefs-chip:hover { border-color: var(--primary); color: var(--primary); }
+.prefs-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.prefs-chip:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Search page ---------- */
+.search-page-form .container { padding: 0; }
+
+/* ---------- 404 ---------- */
+.not-found { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 40px 20px; text-align: center; }
+.nf-code {
+  display: inline-block; font-family: var(--font-head); font-weight: 800; font-size: 88px; line-height: 1;
+  color: #fff; background: var(--primary); padding: 10px 34px 4px 22px; margin-bottom: 18px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+}
+.nf-title { font-size: 26px; margin-bottom: 8px; }
+.nf-text { color: var(--muted); max-width: 520px; margin: 0 auto 20px; }
+.nf-search { max-width: 640px; margin: 20px auto 0; text-align: left; }
+.nf-search .container { padding: 0; }
+
+/* Live TV page: keep the band's spacing at the very top */
+.live-page .live-band { margin-top: 0; }
+
+/* ==========================================================================
+   Languages (বাংলা · English · हिंदी · தமிழ் · తెలుగు)
+   html[lang] is set by I18nProvider; the Google Fonts for hi/ta/te are
+   loaded on demand (src/i18n/languages.js).
+   ========================================================================== */
+html[lang="hi"] {
+  --font-body: "Hind", "Noto Sans Devanagari", sans-serif;
+  --font-head: "Baloo 2", "Hind", sans-serif;
+}
+html[lang="ta"] {
+  --font-body: "Hind Madurai", "Noto Sans Tamil", sans-serif;
+  --font-head: "Baloo Thambi 2", "Hind Madurai", sans-serif;
+}
+html[lang="te"] {
+  --font-body: "Hind Guntur", "Noto Sans Telugu", sans-serif;
+  --font-head: "Baloo Tammudu 2", "Hind Guntur", sans-serif;
+}
+/* Tamil and Telugu words are long: allow headings to wrap anywhere they must */
+html[lang="ta"] .headline, html[lang="te"] .headline,
+html[lang="ta"] .sec-title, html[lang="te"] .sec-title { overflow-wrap: anywhere; }
+/* Desktop: the red "Home" block and the "Breaking" label share one width
+   (they line up); longer words need a wider block. */
+@media (min-width: 992px) {
+  html[lang="en"] .nav-home, html[lang="en"] .ticker-label { width: 140px; }
+  html[lang="ta"] .nav-home, html[lang="ta"] .ticker-label { width: 150px; font-size: 14.5px; }
+  html[lang="te"] .nav-home, html[lang="te"] .ticker-label { width: 124px; }
+  /* Tamil and Telugu section names are long: tighter menu so it never runs under the search button */
+  html[lang="ta"] .main-nav .offcanvas .nav-link { font-size: 13px; padding-left: 5px; padding-right: 5px; }
+  html[lang="te"] .main-nav .offcanvas .nav-link { font-size: 14px; padding-left: 6px; padding-right: 6px; }
+  html[lang="en"] .main-nav .offcanvas .nav-link { padding-left: 7px; padding-right: 7px; }
+}
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  html:not([lang="bn"]) .main-nav .offcanvas .nav-link { font-size: 13px; padding-left: 4px; padding-right: 4px; }
+  html[lang="ta"] .main-nav .offcanvas .nav-link { font-size: 12px; padding-left: 3px; padding-right: 3px; }
+}
+
+/* "বিজ্ঞাপন" label on ad boxes */
+html[lang="en"] .ad::before { content: "Advertisement"; }
+html[lang="hi"] .ad::before { content: "विज्ञापन"; }
+html[lang="ta"] .ad::before { content: "விளம்பரம்"; }
+html[lang="te"] .ad::before { content: "ప్రకటన"; }
+
+/* Top-bar language switcher (same look as the login button) */
+.lang-switch .btn-lang {
+  display: inline-flex; align-items: center; gap: 2px; height: 28px;
+  background: transparent; color: #fff;
+  border: 1px solid #434343; border-radius: 50rem;
+  padding: 0 10px; font-size: 13px; font-weight: 600; line-height: 1;
+  transition: border-color .2s, color .2s;
+}
+.lang-switch .btn-lang:hover, .lang-switch .btn-lang[aria-expanded="true"] { border-color: var(--gold); color: var(--gold); }
+.lang-switch .btn-lang i { font-size: 15px; }
+.lang-switch .btn-lang::after { margin-left: 6px; }
+@media (max-width: 767.98px) { .lang-switch .btn-lang { padding: 0 8px; } .lang-switch .btn-lang::after { display: none; } }
+.lang-menu { min-width: 220px; }
+.lang-menu .dropdown-item { font-size: 15px; }
+.lang-menu .dropdown-item small { margin-left: auto; font-size: 12px; }
+.lang-menu .dropdown-item.active { background: var(--primary); color: #fff; }
+.lang-menu .dropdown-item.active small { color: rgba(255, 255, 255, .75) !important; }
+
+/* First-visit language picker */
+.lang-modal .modal-dialog { max-width: 560px; }
+.lang-modal .login-card { padding: 28px 22px 20px; }
+.lang-all { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 14px; }
+.lang-grid {
+  list-style: none; padding: 0; margin: 0 0 14px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+}
+.lang-card {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 14px 8px 12px; border-radius: 12px;
+  background: var(--fam-card-bg, var(--card)); color: var(--text);
+  border: 1px solid var(--border); transition: border-color .2s, transform .2s, background .2s;
+}
+.lang-card:hover, .lang-card:focus-visible { border-color: var(--primary); transform: translateY(-2px); outline: none; }
+.lang-glyph {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--primary); color: #fff; font-size: 24px; font-weight: 700; line-height: 1; margin-bottom: 6px;
+}
+.lang-card[lang="hi"] .lang-name, .lang-card[lang="hi"] .lang-glyph { font-family: "Baloo 2", "Hind", sans-serif; }
+.lang-card[lang="ta"] .lang-name, .lang-card[lang="ta"] .lang-glyph { font-family: "Baloo Thambi 2", "Hind Madurai", sans-serif; }
+.lang-card[lang="te"] .lang-name, .lang-card[lang="te"] .lang-glyph { font-family: "Baloo Tammudu 2", "Hind Guntur", sans-serif; }
+.lang-grid li { flex: 0 0 calc((100% - 20px) / 3); }
+@media (max-width: 479.98px) { .lang-grid li { flex-basis: calc((100% - 10px) / 2); } }
+.lang-name { font-family: var(--font-head); font-weight: 700; font-size: 18px; }
+.lang-en { color: var(--muted); font-size: 12px; }
