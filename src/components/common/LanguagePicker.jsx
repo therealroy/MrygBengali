@@ -4,7 +4,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { switchLangPath } from '../../i18n/paths';
 import { useI18n } from '../../i18n/I18nContext';
 import { translate } from '../../i18n/translate';
-import { asset } from '../../utils/urls';
 
 /** Sample letter shown on each language card. */
 const GLYPH = { bn: 'অ', en: 'A', hi: 'अ', ta: 'அ', te: 'అ' };
@@ -58,29 +57,35 @@ export default function LanguagePicker() {
     Modal.getInstance(ref.current)?.hide();
   };
 
+  const title = translate(lang, 'lang.pickTitle');
+  const english = languages.find((l) => l.code === 'en')?.pick;
+
   return (
-    <div ref={ref} className="modal fade lang-modal" id="langModal" tabIndex={-1} aria-modal="true" role="dialog" aria-labelledby="langTitle">
+    <div ref={ref} className="modal fade lang-modal" id="langModal" tabIndex={-1} aria-modal="true" role="dialog" aria-labelledby="langTitle" aria-describedby="langSub">
       <div className="modal-dialog modal-dialog-centered">
-        <div className="modal-content login-card">
-          <img src={asset('images/brand/icon-192.png')} alt="" width="64" height="64" className="login-badge" />
-          <h2 id="langTitle" className="login-title">
-            <i className="bi bi-translate me-2" aria-hidden="true" />{translate(lang, 'lang.pickTitle')}
-          </h2>
-          <p className="lang-all" aria-hidden="true">
-            {languages.filter((l) => l.code !== lang).map((l) => l.pick).join(' · ')}
-          </p>
-          <ul className="lang-grid">
+        <div className="modal-content lang-sheet">
+          <header className="lang-head">
+            <span className="lang-head-icon" aria-hidden="true"><i className="bi bi-translate" /></span>
+            <div>
+              <h2 id="langTitle" className="lang-title">{title}</h2>
+              {english && english !== title && <p className="lang-title-en" lang="en">{english}</p>}
+            </div>
+          </header>
+          <ul className="lang-list">
             {languages.map((l) => (
               <li key={l.code}>
-                <button type="button" className="lang-card" lang={l.code} onClick={() => pick(l.code)}>
+                <button type="button" className={`lang-row${l.code === lang ? ' is-current' : ''}`} lang={l.code} onClick={() => pick(l.code)}>
                   <span className="lang-glyph" aria-hidden="true">{GLYPH[l.code] || l.name[0]}</span>
-                  <span className="lang-name">{l.name}</span>
-                  <small className="lang-en">{l.english}</small>
+                  <span className="lang-text">
+                    <span className="lang-name">{l.name}</span>
+                    <small className="lang-en" lang="en">{l.english}</small>
+                  </span>
+                  <i className={`bi ${l.code === lang ? 'bi-check-circle-fill' : 'bi-chevron-right'} lang-mark`} aria-hidden="true" />
                 </button>
               </li>
             ))}
           </ul>
-          <p className="login-demo mb-0">{translate(lang, 'lang.pickSub')}</p>
+          <p id="langSub" className="lang-note">{translate(lang, 'lang.pickSub')}</p>
         </div>
       </div>
     </div>
